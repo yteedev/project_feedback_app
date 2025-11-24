@@ -3,6 +3,9 @@ import PlannedRoadmap from "@/components/PlannedRoadmap.vue";
 import InprogressRoadmap from "@/components/InprogressRoadmap.vue";
 import LiveRoadmap from "@/components/LiveRoadmap.vue";
 
+import { useRouter } from "vue-router";
+const router = useRouter();
+
 const roadmap = {
   planned: [
     {
@@ -71,17 +74,17 @@ const roadmap = {
           <span class="mr-2"
             ><img src="/public/images/chevron-left-white-icon.png" alt=""
           /></span>
-          Go Back
+          <router-link to="/">Go Back</router-link>
         </button>
         <h1 class="text-2xl font-bold mt-2">Roadmap</h1>
       </div>
-      <div>
+      <router-link to="/feedback/new">
         <button
           class="feedback-btn bg-[#AD1FEA] cursor-pointer hover:bg-[#C75AF6] rounded-lg text-sm font-bold md:px-6 md:py-3"
         >
           &#43; Add Feedback
         </button>
-      </div>
+      </router-link>
     </nav>
     <div class="flex flex-row justify-between mt-12">
       <div class="md:w-56 lg:w-88 md:h-63 lg:h-68">

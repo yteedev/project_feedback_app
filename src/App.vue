@@ -1,14 +1,6 @@
-<script setup>
-// import Roadmap from "@/pages/Roadmap.vue";
-// import EditFeedback from "./pages/EditFeedback.vue";
-// import NewFeedback from "./pages/NewFeedback.vue";
-import Suggestion from "./pages/Suggestion.vue";
-</script>
+<script setup></script>
 <template>
-  <div class="bg-[#F2F4FF] font-[Jost]">
-    <!-- <Roadmap /> -->
-    <!-- <EditFeedback /> -->
-    <!-- <NewFeedback /> -->
-    <Suggestion />
+  <div class="font-[Jost]">
+    <router-view />
   </div>
 </template>

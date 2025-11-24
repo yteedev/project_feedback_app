@@ -4,6 +4,9 @@ import CategorySelect from "@/components/CategorySelect.vue";
 import FeedbackDetail from "@/components/FeedbackDetail.vue";
 import NewFeedbacksbtn from "@/components/NewFeedbacksbtn.vue";
 
+import { useRouter } from "vue-router";
+const router = useRouter();
+
 const newFeedback = {
   feedbackTitle: {
     label: "Feedback Title",
@@ -39,7 +42,7 @@ const newFeedback = {
           <span class="mr-2"
             ><img src="/public/images/chevron-left-purple-icon.png" alt=""
           /></span>
-          Go Back
+          <router-link to="/">Go Back</router-link>
         </button>
       </div>
       <div class="relative h-166 rounded-lg bg-white mt-22 mb-45">

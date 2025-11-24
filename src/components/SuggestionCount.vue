@@ -33,11 +33,11 @@ defineProps(["formData"]);
             {{ formData.title }}
           </h1>
           <p class="text-[#647196] text-sm mt-1">{{ formData.description }}</p>
-          <button
-            class="rounded-lg px-5 py-2 bg-[#F2F4FE] hover:bg-[#CFD7FF] active:bg-[#4661E6] text-[#4661E6] font-bold active:text-[#FFFFFF] text-xs cursor-pointer mt-3"
+          <div
+            class="inline-block rounded-lg px-4 py-2 bg-[#F2F4FE] text-[#4661E6] font-bold text-xs mt-3"
           >
             {{ formData.category }}
-          </button>
+          </div>
         </div>
       </div>
       <div class="flex items-center gap-2 mr-6">

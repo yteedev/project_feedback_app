@@ -124,7 +124,8 @@ const suggestions = [
             <button
               class="bg-[#AD1FEA] hover:bg-[#C75AF6] font-bold text-sm rounded-lg px-5 py-3 cursor-pointer"
             >
-              <span class="mr-1">&#43;</span> Add Feedback
+              <span class="mr-1">&#43;</span
+              ><router-link to="/feedback/new">Add Feedback</router-link>
             </button>
           </div>
         </div>

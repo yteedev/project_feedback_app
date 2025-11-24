@@ -25,13 +25,13 @@ defineProps(["task"]);
       </div>
 
       <div class="mt-4">
-        <button
-          class="bg-[#F2F4FF] hover:bg-[#F7F8FD] active:bg-[#4661E6] active:text-white text-[#4661E6] text-xs font-semibold cursor-pointer rounded-lg py-1 px-4"
+        <div
+          class="bg-[#F2F4FF] inline-block text-[#4661E6] text-xs font-semibold rounded-lg py-1 px-4"
           v-for="c in task.category"
           :key="c"
         >
           {{ c }}
-        </button>
+        </div>
       </div>
 
       <div class="mt-4 flex flex-row items-center justify-between">

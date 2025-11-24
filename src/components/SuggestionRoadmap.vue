@@ -6,11 +6,11 @@ defineProps(["formData"]);
     <div class="mx-7 my-4">
       <div class="flex justify-between">
         <h1 class="text-lg text-[#3A4374] font-bold">Roadmap</h1>
-        <p
+        <router-link
+          to="/roadmap"
           class="hover:underline cursor-pointer text-sm text-[#8397F8] font-semibold"
+          >View</router-link
         >
-          View
-        </p>
       </div>
       <div class="mt-6">
         <div class="flex justify-between">
