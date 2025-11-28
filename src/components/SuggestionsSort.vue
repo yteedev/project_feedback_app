@@ -24,9 +24,9 @@ const sort = (items) => {
       <span class="inline-block mr-2"
         ><img
           v-if="!isBtnActive"
-          src="/public/images/chevron-down-white-icon.png"
+          src="/images/chevron-down-white-icon.png"
           alt="" />
-        <img v-else src="/public/images/chevron-up-white-icon.png" alt=""
+        <img v-else src="/images/chevron-up-white-icon.png" alt=""
       /></span>
     </button>
     <div
@@ -48,7 +48,7 @@ const sort = (items) => {
           {{ items }}
           <span class="inline-block"
             ><img
-              src="/public/images/tick-icon.png"
+              src="/images/tick-icon.png"
               alt=""
               class="hidden group-hover:block"
           /></span>

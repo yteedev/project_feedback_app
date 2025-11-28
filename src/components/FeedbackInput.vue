@@ -20,7 +20,7 @@ defineExpose({ isFeedbackEmpty });
 </script>
 <template>
   <textarea
-    v-model="textValue"
+    v-model.lazy="textValue"
     class="overflow-hidden resize-none w-full px-8 mt-4 mb-0 rounded-sm focus:border focus:outline-none bg-[#F7F8FD] text-[#3A4374] font-normal text-sm"
     :class="isemptyField ? 'focus:border-[#D73737]' : 'focus:border-[#4661E6]'"
   >

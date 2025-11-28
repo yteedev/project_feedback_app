@@ -3,8 +3,12 @@ import PlannedRoadmap from "@/components/PlannedRoadmap.vue";
 import InprogressRoadmap from "@/components/InprogressRoadmap.vue";
 import LiveRoadmap from "@/components/LiveRoadmap.vue";
 
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 const router = useRouter();
+
+const goBack = () => {
+  router.back();
+};
 
 const roadmap = {
   planned: [
@@ -63,75 +67,80 @@ const roadmap = {
 </script>
 
 <template>
-  <div class="md:mx-10 lg:mx-51 mt-20">
-    <nav
-      class="h-28 text-white bg-[#373F68] md:rounded-[10px] flex flex-row items-center justify-between px-10"
-    >
-      <div>
-        <button
-          class="text-sm font-bold hover:underline cursor-pointer flex items-center justify-center"
-        >
-          <span class="mr-2"
-            ><img src="/public/images/chevron-left-white-icon.png" alt=""
-          /></span>
-          <router-link to="/">Go Back</router-link>
-        </button>
-        <h1 class="text-2xl font-bold mt-2">Roadmap</h1>
-      </div>
-      <router-link to="/feedback/new">
-        <button
-          class="feedback-btn bg-[#AD1FEA] cursor-pointer hover:bg-[#C75AF6] rounded-lg text-sm font-bold md:px-6 md:py-3"
-        >
-          &#43; Add Feedback
-        </button>
-      </router-link>
-    </nav>
-    <div class="flex flex-row justify-between mt-12">
-      <div class="md:w-56 lg:w-88 md:h-63 lg:h-68">
-        <div class="mb-6">
-          <h1 class="text-lg font-bold text-[#3A4374]">
-            Planned ({{ roadmap.planned.length }})
-          </h1>
-          <p class="text-base font-normal text-[#647196]">
-            Ideas prioritized for research
-          </p>
+  <body>
+    <div class="flex flex-col justify-center items-center pt-20 pb-45">
+      <nav
+        class="h-28 md:w-172 lg:w-278 text-white bg-[#373F68] md:rounded-[10px] flex flex-row items-center justify-between px-10"
+      >
+        <div>
+          <button
+            @click="goBack"
+            class="text-sm font-bold hover:underline cursor-pointer flex items-center justify-center"
+          >
+            <span class="mr-2"
+              ><img src="/images/chevron-left-white-icon.png" alt=""
+            /></span>
+            Go Back
+          </button>
+          <h1 class="text-2xl font-bold mt-2">Roadmap</h1>
         </div>
-        <PlannedRoadmap
-          v-for="items in roadmap.planned"
-          :key="items.title"
-          :task="items"
-        />
-      </div>
+        <router-link to="/feedback/new">
+          <button
+            class="feedback-btn bg-[#AD1FEA] cursor-pointer hover:bg-[#C75AF6] rounded-lg text-sm font-bold md:px-6 md:py-3"
+          >
+            &#43; Add Feedback
+          </button>
+        </router-link>
+      </nav>
+      <div class="flex flex-row md:gap-2 lg:gap-6 justify-center mt-10">
+        <div class="md:w-56 lg:w-88">
+          <div class="mb-6 md:text-sm">
+            <h1 class="lg:text-lg font-bold text-[#3A4374]">
+              Planned ({{ roadmap.planned.length }})
+            </h1>
+            <p class="lg:text-base font-normal text-[#647196]">
+              Ideas prioritized for research
+            </p>
+          </div>
+          <PlannedRoadmap
+            v-for="items in roadmap.planned"
+            :key="items.title"
+            :task="items"
+          />
+        </div>
 
-      <div class="md:w-56 lg:w-88 md:h-63 lg:h-68 mb-6">
-        <div class="mb-6">
-          <h1 class="text-lg font-bold text-[#3A4374]">
-            In-Progress ({{ roadmap.inProgress.length }})
-          </h1>
-          <p class="text-base font-normal text-[#647196]">
-            Currently being developed
-          </p>
+        <div class="md:w-56 lg:w-88">
+          <div class="mb-6 md:text-sm">
+            <h1 class="lg:text-lg font-bold text-[#3A4374]">
+              In-Progress ({{ roadmap.inProgress.length }})
+            </h1>
+            <p class="lg:text-base font-normal text-[#647196]">
+              Currently being developed
+            </p>
+          </div>
+          <InprogressRoadmap
+            v-for="items in roadmap.inProgress"
+            :key="items.title"
+            :task="items"
+          />
         </div>
-        <InprogressRoadmap
-          v-for="items in roadmap.inProgress"
-          :key="items.title"
-          :task="items"
-        />
-      </div>
 
-      <div class="md:w-56 lg:w-88 md:h-63 lg:h-68 mb-6">
-        <div class="mb-6">
-          <h1 class="text-lg font-bold text-[#3A4374]">
-            Live ({{ roadmap.live.length }})
-          </h1>
-          <p class="text-base font-normal text-[#647196]">Released features</p>
+        <div class="md:w-56 lg:w-88">
+          <div class="mb-6 md:text-sm">
+            <h1 class="lg:text-lg font-bold text-[#3A4374]">
+              Live ({{ roadmap.live.length }})
+            </h1>
+            <p class="lg:text-base font-normal text-[#647196]">
+              Released features
+            </p>
+          </div>
+          <LiveRoadmap
+            v-for="items in roadmap.live"
+            :key="items.title"
+            :task="items"
+          />
         </div>
-        <LiveRoadmap
-          v-for="items in roadmap.live"
-          :key="items.title"
-          :task="items"
-        />
       </div>
     </div>
-  </div>
+  </body>
 </template>

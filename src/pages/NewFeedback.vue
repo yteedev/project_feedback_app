@@ -4,9 +4,12 @@ import CategorySelect from "@/components/CategorySelect.vue";
 import FeedbackDetail from "@/components/FeedbackDetail.vue";
 import NewFeedbacksbtn from "@/components/NewFeedbacksbtn.vue";
 
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 const router = useRouter();
 
+const goBack = () => {
+  router.back();
+};
 const newFeedback = {
   feedbackTitle: {
     label: "Feedback Title",
@@ -31,25 +34,24 @@ const newFeedback = {
 </script>
 
 <template>
-  <div
-    class="bg-[#F7F8FD] font-[Jost] flex justify-center items-center min-h-screen"
-  >
-    <div class="flex flex-col md:w-135">
+  <body class="flex justify-center items-center">
+    <div class="flex flex-col md:w-135 py-23">
       <div>
         <button
-          class="text-[#647196] text-sm font-bold hover:underline cursor-pointer mt-23 flex items-center"
+          @click="goBack"
+          class="text-[#647196] text-sm font-bold hover:underline cursor-pointer flex items-center"
         >
           <span class="mr-2"
-            ><img src="/public/images/chevron-left-purple-icon.png" alt=""
+            ><img src="/images/chevron-left-purple-icon.png" alt=""
           /></span>
-          <router-link to="/">Go Back</router-link>
+          Go Back
         </button>
       </div>
-      <div class="relative h-166 rounded-lg bg-white mt-22 mb-45">
+      <div class="relative h-166 rounded-lg bg-white mt-22">
         <div
           class="absolute -top-7 left-11 size-14 bg-gradient-to-r from-[#28A7ED] via-[#A337F6] to-[#E84D70] rounded-full flex items-center justify-center"
         >
-          <img src="/public/images/add-icon.png" alt="" />
+          <img src="/images/add-icon.png" alt="" />
         </div>
         <div class="mx-10 mt-13">
           <h1 class="text-2xl font-bold text-[#3A4374]">Create New Feedback</h1>
@@ -96,5 +98,5 @@ const newFeedback = {
         </div>
       </div>
     </div>
-  </div>
+  </body>
 </template>

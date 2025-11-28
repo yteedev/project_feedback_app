@@ -4,6 +4,7 @@ import SuggestionCategory from "@/components/SuggestionCategory.vue";
 import SuggestionRoadmap from "@/components/SuggestionRoadmap.vue";
 import SuggestionCount from "@/components/SuggestionCount.vue";
 import SuggestionsSort from "@/components/SuggestionsSort.vue";
+import { ref } from "vue";
 
 const feedbackBoardCategory = [
   "All",
@@ -91,9 +92,9 @@ const suggestions = [
 </script>
 
 <template>
-  <div class="bg-[#F7F8FD] min-h-screen">
+  <body>
     <div
-      class="md:mx-10 lg:my-23 md:mb-24 flex md:max-lg:flex-col justify-center gap-6"
+      class="md:mx-10 lg:py-23 md:pb-24 flex md:max-lg:flex-col justify-center gap-6"
     >
       <div
         class="flex md:flex-row md:max-lg:justify-between lg:flex-col lg:gap-6 md:max-lg:mt-14 md:mb-6"
@@ -110,7 +111,7 @@ const suggestions = [
           <div class="ml-8 flex items-center gap-10">
             <div class="flex">
               <span class="mr-5"
-                ><img src="/public/images/suggestion-icon.png" alt=""
+                ><img src="/images/suggestion-icon.png" alt=""
               /></span>
 
               <h1 class="font-bold text-lg">
@@ -137,5 +138,5 @@ const suggestions = [
         />
       </div>
     </div>
-  </div>
+  </body>
 </template>

@@ -21,7 +21,7 @@ const routes = [
     component: NewFeedback,
   },
   {
-    path: "/feedback/edit/:id",
+    path: "/feedback/edit",
     name: "EditFeedback",
     component: EditFeedback,
   },

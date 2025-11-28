@@ -6,11 +6,16 @@ const submitFeedback = () => {
   emit("submit");
 };
 
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 const router = useRouter();
+
+const goBack = () => {
+  router.back();
+};
 </script>
 <template>
   <button
+    @click="goBack"
     class="bg-[#3A4374] hover:bg-[#656EA3] rounded-lg px-4 py-2 cursor-pointer"
   >
     {{ formData.text[0] }}

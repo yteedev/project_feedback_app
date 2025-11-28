@@ -5,28 +5,30 @@ defineProps(["task"]);
 </script>
 
 <template>
-  <div class="bg-white pb-2 mb-6 rounded-lg border-t-6 border-t-[#F49F85]">
-    <div class="m-8">
+  <div
+    class="bg-white pb-2 md:mb-3 lg:mb-6 rounded-lg border-t-6 border-t-[#F49F85]"
+  >
+    <div class="md:m-5 lg:m-8 md:text-xs">
       <div>
-        <p class="text-base text-[#647196] font-normal">
+        <p class="lg:text-base text-[#647196] font-normal">
           <span
-            class="rounded-full w-2 h-2 bg-[#F49F85] inline-block mr-4"
+            class="rounded-full size-2 bg-[#F49F85] inline-block mr-4"
           ></span
           >Planned
         </p>
       </div>
 
-      <div class="text-lg text-[#3A4374] font-bold mt-2">
+      <div class="lg:text-lg text-[#3A4374] font-bold mt-2">
         {{ task.title }}
       </div>
 
-      <div class="text-base text-[#647196] font-normal mt-2">
+      <div class="lg:text-base text-[#647196] font-normal mt-2">
         {{ task.description }}
       </div>
 
       <div class="mt-4">
         <div
-          class="bg-[#F2F4FF] inline-block text-[#4661E6] text-xs font-semibold rounded-lg py-1 px-4"
+          class="bg-[#F2F4FF] inline-block text-[#4661E6] font-semibold rounded-lg py-1 px-4"
           v-for="c in task.category"
           :key="c"
         >
@@ -57,9 +59,9 @@ defineProps(["task"]);
           </button>
         </div>
 
-        <div class="text-[#3A4374] font-bold text-base flex items-center">
+        <div class="text-[#3A4374] font-bold lg:text-base flex items-center">
           <span class="inline-block mr-[8px]">
-            <img src="/public/images/comment-icon.png" alt="" /></span
+            <img src="/images/comment-icon.png" alt="" /></span
           >{{ task.comments }}
         </div>
       </div>

@@ -1,2 +1,16 @@
 @import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh; /* Full viewport height */
+  height: 100%;
+  background-color: #f7f8fd;
+  font-family: "Jost", sans-serif;
+}
+
+#app {
+  min-height: 100vh; /* Full viewport height */
+}

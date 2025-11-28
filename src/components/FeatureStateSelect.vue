@@ -29,9 +29,9 @@ const selectState = (state) => {
         <span
           ><img
             v-if="!isBtnActive"
-            src="/public/images/chevron-down-purple-icon.png"
+            src="/images/chevron-down-purple-icon.png"
             alt="" />
-          <img v-else src="/public/images/chevron-up-purple-icon.png" alt=""
+          <img v-else src="/images/chevron-up-purple-icon.png" alt=""
         /></span>
       </button>
     </div>
@@ -49,7 +49,7 @@ const selectState = (state) => {
           {{ state }}
           <span class="inline-block">
             <img
-              src="/public/images/tick-icon.png"
+              src="/images/tick-icon.png"
               alt=""
               class="hidden group-hover:block"
             />
