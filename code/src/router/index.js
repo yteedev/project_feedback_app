@@ -3,6 +3,7 @@ import Suggestion from "@/pages/Suggestion.vue";
 import Roadmap from "@/pages/Roadmap.vue";
 import NewFeedback from "@/pages/NewFeedback.vue";
 import EditFeedback from "@/pages/EditFeedback.vue";
+import FeedbackDetail from "@/pages/FeedbackDetail.vue";
 
 const routes = [
   {
@@ -21,9 +22,14 @@ const routes = [
     component: NewFeedback,
   },
   {
-    path: "/feedback/edit",
+    path: "/feedback/edit/:id",
     name: "EditFeedback",
     component: EditFeedback,
+  },
+  {
+    path: "/feedback/detail/:id",
+    name: "FeedbackDetail",
+    component: FeedbackDetail,
   },
 ];
 

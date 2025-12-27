@@ -1,26 +1,34 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
+import { storeToRefs } from "pinia";
+import { useSuggestionStore } from "@/stores/suggestionStore";
+const prop = defineProps(["formData"]);
 
-defineProps(["formData"]);
+const store = useSuggestionStore();
+const { currentSortType } = storeToRefs(store);
+const { setSortType } = store;
+function sort(item) {
+  selectedSort.value = item;
+  store.setSortType(item);
+  console.log(selectedSort.value);
+  isDropdownOpen.value = false;
+  isBtnActive.value = false;
+}
+
 const isDropdownOpen = ref(false);
 const isBtnActive = ref(false);
-const selectedsort = ref("");
+const selectedSort = ref("");
+
 const toggle = () => {
   isDropdownOpen.value = !isDropdownOpen.value;
   isBtnActive.value = !isBtnActive.value;
-};
-
-const sort = (items) => {
-  selectedsort.value = items;
-  isDropdownOpen.value = false;
-  isBtnActive.value = false;
 };
 </script>
 <template>
   <div class="absolute top-6 left-60">
     <button @click="toggle" class="text-sm font-normal cursor-pointer">
       <span class="text-sm font-light">Sort by : </span>
-      {{ selectedsort || formData[0] }}
+      {{ selectedSort || formData[0] }}
       <span class="inline-block mr-2"
         ><img
           v-if="!isBtnActive"
@@ -35,17 +43,20 @@ const sort = (items) => {
     >
       <ul>
         <li
-          v-for="(items, index) in formData"
+          v-for="(item, index) in formData"
           :key="index"
-          @click="sort(items)"
-          class="group py-2 px-4 hover:text-[#AD1FEA] flex justify-between items-center"
+          @click="
+            toggle();
+            sort(item);
+          "
+          class="group py-2 px-4 hover:text-[#AD1FEA] hover:bg-gray-100 flex justify-between items-center cursor-pointer"
           :class="
             index !== formData.length - 1
               ? 'border-b-2 border-[#3A4374]/15'
               : ''
           "
         >
-          {{ items }}
+          {{ item }}
           <span class="inline-block"
             ><img
               src="/images/tick-icon.png"

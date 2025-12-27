@@ -1,21 +1,37 @@
 <script setup>
+import { computed, ref } from "vue";
+import { useRouter, useRoute } from "vue-router";
+import { storeToRefs } from "pinia";
+
 import FeedbackInput from "@/components/FeedbackInput.vue";
 import CategorySelect from "@/components/CategorySelect.vue";
 import FeatureStateSelect from "@/components/FeatureStateSelect.vue";
-import FeedbackDetail from "@/components/FeedbackDetail.vue";
+import EditFeedbackDetail from "@/components/EditFeedbackDetail.vue";
 import FeedbackBtns from "@/components/FeedbackBtns.vue";
-import { ref } from "vue";
+import { useSuggestionStore } from "@/stores/suggestionStore";
 
-import { useRouter, useRoute } from "vue-router";
+const store = useSuggestionStore();
+const { suggestions } = storeToRefs(store);
+const { removeSuggestion } = store;
 const router = useRouter();
-
+const route = useRoute();
+const suggestionId = computed(() => Number(route.params.id));
+const currentSuggestion = computed(() =>
+  suggestions.value.find((s) => s.id === suggestionId.value)
+);
+const deleteFeedback = () => {
+  if (confirm("Are you sure you want to delete this suggestion?")) {
+    store.removeSuggestion(suggestionId.value);
+    router.push("/");
+  }
+};
 const goBack = () => {
   router.back();
 };
 
 const editFeedack = {
   feedbackTitle: {
-    label: "Feedback Title",
+    title: "Feedback Title",
     description: "Add a short, descriptive headline",
     text: "",
   },
@@ -39,6 +55,21 @@ const editFeedack = {
     text: ["Delete", "Cancel", "Add Feedback"],
   },
 };
+
+const editFeedbackDetailRef = ref(null);
+const feedbackInputRef = ref(null);
+
+const validateAndSubmit = () => {
+  const isDetailEmpty = editFeedbackDetailRef.value.isFeedbackEmpty();
+  const isInputEmpty = feedbackInputRef.value.isFeedbackEmpty();
+
+  if (isDetailEmpty || isInputEmpty) {
+    console.log("Validation failed - field is empty");
+    return;
+  }
+
+  router.push("/");
+};
 </script>
 <template>
   <body class="flex justify-center items-center">
@@ -61,22 +92,25 @@ const editFeedack = {
         >
           <img src="/images/edit2-icon.png" alt="" />
         </div>
-        <div class="mx-10 mt-13">
+        <div v-if="currentSuggestion" class="mx-10 mt-13">
           <h1 class="text-2xl font-bold text-[#3A4374]">
-            Editing 'Add a dark theme option'
+            Editing '{{ currentSuggestion.title }}'
           </h1>
 
           <div class="mt-12">
             <div>
               <label for="feeback" class="text-[#3A4374] text-sm font-bold">
-                {{ editFeedack.feedbackTitle.label }}
+                {{ editFeedack.feedbackTitle.title }}
               </label>
 
               <p class="text-[#647196] text-sm font-normal mt-1">
                 {{ editFeedack.feedbackTitle.description }}
               </p>
 
-              <FeedbackInput :formData="editFeedack.feedbackTitle" />
+              <FeedbackInput
+                ref="feedbackInputRef"
+                :formData="editFeedack.feedbackTitle"
+              />
             </div>
 
             <div class="mt-6">
@@ -110,13 +144,20 @@ const editFeedack = {
               <p class="text-[#647196] text-sm font-normal">
                 {{ editFeedack.feedbackDetail.description }}
               </p>
-              <FeedbackDetail :formData="editFeedack.feedbackDetail" />
+              <EditFeedbackDetail
+                ref="editFeedbackDetailRef"
+                :formData="editFeedack.feedbackDetail"
+              />
             </div>
 
             <div
               class="mt-8 text-[#F2F4FE] font-sm font-bold flex items-center justify-between"
             >
-              <FeedbackBtns :formData="editFeedack.button" />
+              <FeedbackBtns
+                @delete="deleteFeedback"
+                @submit="validateAndSubmit"
+                :formData="editFeedack.button"
+              />
             </div>
           </div>
         </div>

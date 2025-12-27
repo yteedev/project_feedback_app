@@ -1,14 +1,14 @@
 <script setup>
+defineProps(["formData"]);
 import { ref } from "vue";
 
-defineProps(["formData"]);
 const errorMessage = ref("");
 const isemptyField = ref(false);
 const textValue = ref("");
 const isFeedbackEmpty = () => {
   if (textValue.value.trim() === "") {
     isemptyField.value = true;
-    errorMessage.value = "Can't be empty";
+    errorMessage.value = "Cant be empty";
     return true;
   }
   isemptyField.value = false;
@@ -21,9 +21,9 @@ defineExpose({ isFeedbackEmpty });
 <template>
   <textarea
     v-model.lazy="textValue"
-    class="overflow-hidden resize-none w-full px-8 mt-4 mb-0 rounded-sm focus:border focus:outline-none bg-[#F7F8FD] text-[#3A4374] font-normal text-sm"
-    :class="isemptyField ? 'focus:border-[#D73737]' : 'focus:border-[#4661E6]'"
+    class="overflow-hidden resize-none w-full py-7 px-8 mt-4 rounded-sm focus:border focus:border-[#4661E6] focus:outline-none bg-[#F7F8FD] text-[#3A4374] font-normal text-sm text-start"
+    :class="isemptyField ? 'border border-[#D73737]' : ''"
   >
   </textarea>
-  <p v-if="errorMessage" class="text-sm text-[#D73737]"></p>
+  <p v-if="errorMessage" class="text-sm text-[#D73737]">{{ errorMessage }}</p>
 </template>

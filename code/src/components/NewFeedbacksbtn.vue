@@ -20,12 +20,11 @@ const goBack = () => {
   >
     {{ formData.text[0] }}
   </button>
-  <router-link to="/">
-    <button
-      @click="submitFeedback"
-      class="bg-[#AD1FEA] hover:bg-[#C75AF6] rounded-lg px-4 py-2 cursor-pointer"
-    >
-      {{ formData.text[1] }}
-    </button>
-  </router-link>
+
+  <button
+    @click="submitFeedback"
+    class="bg-[#AD1FEA] hover:bg-[#C75AF6] rounded-lg px-4 py-2 cursor-pointer"
+  >
+    {{ formData.text[1] }}
+  </button>
 </template>

@@ -4,7 +4,7 @@ defineProps(["formData"]);
 <template>
   <div class="md:w-55 lg:w-3xs md:h-45 lg:h-42 bg-white rounded-lg">
     <div class="mx-7 my-4">
-      <div class="flex justify-between">
+      <div class="flex justify-between items-center">
         <h1 class="text-lg text-[#3A4374] font-bold">Roadmap</h1>
         <router-link
           to="/roadmap"
@@ -15,12 +15,12 @@ defineProps(["formData"]);
       <div class="mt-6">
         <div class="flex justify-between">
           <div>
-            <P class="text-base text-[#647196] font-normal">
+            <p class="text-base text-[#647196] font-normal">
               <span
                 class="rounded-full size-2 inline-block bg-[#F49F85] mr-3"
               ></span>
               {{ formData.planned.title }}
-            </P>
+            </p>
           </div>
           <div class="text-base font-bold text-[#647196]">
             {{ formData.planned.count }}
@@ -28,12 +28,12 @@ defineProps(["formData"]);
         </div>
         <div class="flex justify-between">
           <div>
-            <P class="text-base text-[#647196] font-normal">
+            <p class="text-base text-[#647196] font-normal">
               <span
                 class="rounded-full size-2 inline-block bg-[#AD1FEA] mr-3"
               ></span>
               {{ formData.inprogress.title }}
-            </P>
+            </p>
           </div>
           <div class="text-base font-bold text-[#647196]">
             {{ formData.inprogress.count }}
@@ -41,12 +41,12 @@ defineProps(["formData"]);
         </div>
         <div class="flex justify-between">
           <div>
-            <P class="text-base text-[#647196] font-normal">
+            <p class="text-base text-[#647196] font-normal">
               <span
                 class="rounded-full size-2 inline-block bg-[#62BCFA] mr-3"
               ></span>
               {{ formData.live.title }}
-            </P>
+            </p>
           </div>
           <div class="text-base font-bold text-[#647196]">
             {{ formData.live.count }}

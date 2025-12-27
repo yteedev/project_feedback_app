@@ -1,9 +1,10 @@
 <script setup>
 import FeedbackInput from "@/components/FeedbackInput.vue";
 import CategorySelect from "@/components/CategorySelect.vue";
-import FeedbackDetail from "@/components/FeedbackDetail.vue";
+import EditFeedbackDetail from "@/components/EditFeedbackDetail.vue";
 import NewFeedbacksbtn from "@/components/NewFeedbacksbtn.vue";
 
+import { ref } from "vue";
 import { useRouter, useRoute } from "vue-router";
 const router = useRouter();
 
@@ -30,6 +31,21 @@ const newFeedback = {
   button: {
     text: ["Cancel", "Add Feedback"],
   },
+};
+
+const editFeedbackDetailRef = ref(null);
+const feedbackInputRef = ref(null);
+
+const validateAndSubmit = () => {
+  const isDetailEmpty = editFeedbackDetailRef.value.isFeedbackEmpty();
+  const isInputEmpty = feedbackInputRef.value.isFeedbackEmpty();
+
+  if (isDetailEmpty || isInputEmpty) {
+    console.log("Validation failed - field is empty");
+    return;
+  }
+
+  router.push("/");
 };
 </script>
 
@@ -63,7 +79,7 @@ const newFeedback = {
               <p class="text-[#647196] text-sm font-normal mt-1">
                 {{ newFeedback.feedbackTitle.description }}
               </p>
-              <FeedbackInput :formData="newFeedback.feedbackTitle" />
+              <FeedbackInput ref="feedbackInputRef" />
             </div>
 
             <div class="mt-5">
@@ -83,7 +99,7 @@ const newFeedback = {
               <p class="text-[#647196] text-sm font-normal mt-1">
                 {{ newFeedback.feedbackDetail.description }}
               </p>
-              <FeedbackDetail :formData="newFeedback.feedbackDetail" />
+              <EditFeedbackDetail ref="editFeedbackDetailRef" />
             </div>
 
             <div

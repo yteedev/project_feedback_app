@@ -1,10 +1,22 @@
 <script setup>
+import { storeToRefs } from "pinia";
+import { ref } from "vue";
+
 import FeedbackBoard from "@/components/FeedbackBoard.vue";
 import SuggestionCategory from "@/components/SuggestionCategory.vue";
 import SuggestionRoadmap from "@/components/SuggestionRoadmap.vue";
 import SuggestionCount from "@/components/SuggestionCount.vue";
 import SuggestionsSort from "@/components/SuggestionsSort.vue";
-import { ref } from "vue";
+import { useSuggestionStore } from "@/stores/suggestionStore";
+
+const store = useSuggestionStore();
+const {
+  suggestions,
+  isSuggestionEmpty,
+  sortedSuggestions,
+  sortByCategory,
+  selectedCategory,
+} = storeToRefs(store);
 
 const feedbackBoardCategory = [
   "All",
@@ -21,7 +33,7 @@ const roadmap = {
     count: 2,
   },
   inprogress: {
-    title: "inprogress:",
+    title: "Inprogress:",
     count: 3,
   },
   live: {
@@ -30,72 +42,17 @@ const roadmap = {
   },
 };
 
-const suggestionsSort = [
+const suggestionsSortType = [
   "Most Upvotes",
   "Least Upvotes",
   "Most Comments",
   "Least Comments",
 ];
-
-const suggestions = [
-  {
-    id: 1,
-    title: "Add tags for solutions",
-    description: "Easier to search for solutions based on a specific stack.",
-    category: "Enhancement",
-    upvote: 112,
-    comments: 2,
-  },
-  {
-    id: 2,
-    title: "Add a dark theme option",
-    description:
-      "It would help people with light sensitivities and who prefer dark mode.",
-    category: "Feature",
-    upvote: 99,
-    comments: 4,
-  },
-  {
-    id: 3,
-    title: "Q&A within the challenge hubs",
-    description: "Challenge-specific Q&A would make for easy reference.",
-    category: "Feature",
-    upvote: 65,
-    comments: 1,
-  },
-  {
-    id: 4,
-    title: "Allow image/video upload to feedback",
-    description: "Images and screencasts can enhance comments on solutions.",
-    category: "Enhancement",
-    upvote: 51,
-    comments: 2,
-  },
-  {
-    id: 5,
-    title: "Ability to follow others",
-    description: "Stay updated on comments and solutions other people post.",
-    category: "Feature",
-    upvote: 42,
-    comments: 3,
-  },
-  {
-    id: 1,
-    title: "Preview images not loading",
-    description:
-      "Challenge preview images are missing when you apply a filter.",
-    category: "Bug",
-    upvote: 3,
-    comments: 0,
-  },
-];
 </script>
 
 <template>
   <body>
-    <div
-      class="md:mx-10 lg:py-23 md:pb-24 flex md:max-lg:flex-col justify-center gap-6"
-    >
+    <div class="md:mx-10 lg:py-23 flex md:max-lg:flex-col justify-center gap-6">
       <div
         class="flex md:flex-row md:max-lg:justify-between lg:flex-col lg:gap-6 md:max-lg:mt-14 md:mb-6"
       >
@@ -118,7 +75,7 @@ const suggestions = [
                 {{ suggestions.length }} Suggestions
               </h1>
             </div>
-            <SuggestionsSort :formData="suggestionsSort" />
+            <SuggestionsSort :formData="suggestionsSortType" />
           </div>
 
           <div class="mr-8">
@@ -130,12 +87,36 @@ const suggestions = [
             </button>
           </div>
         </div>
-
-        <SuggestionCount
-          v-for="suggestion in suggestions"
-          :key="suggestion.id"
-          :formData="suggestion"
-        />
+        <div
+          v-if="sortedSuggestions.length === 0"
+          class="bg-white w-full h-150 md:mb-12 rounded-lg flex flex-col justify-center items-center"
+        >
+          <img src="/images/emptySuggestionImg.jpg" alt="" />
+          <h1 class="text-[#3A4374] text-2xl font-bold mt-12">
+            There is no feedback yet.
+          </h1>
+          <p class="text-[#647196] text-base font-normal mt-4">
+            Got a suggestion? Found a bug that needs to be squashed?
+          </p>
+          <p class="text-[#647196] text-base font-normal">
+            We love hearing about new ideas to improve our app.
+          </p>
+          <button
+            class="bg-[#AD1FEA] text-white hover:bg-[#C75AF6] font-bold text-sm rounded-lg px-5 py-3 cursor-pointer mt-15"
+          >
+            <span class="mr-1">&#43;</span
+            ><router-link to="/feedback/new">Add Feedback</router-link>
+          </button>
+        </div>
+        <div v-else class="md:max-lg:mb-24">
+          <div v-if="store.sortByCategory">
+            <SuggestionCount
+              v-for="suggestion in sortedSuggestions"
+              :key="suggestion.id"
+              :suggestionId="suggestion.id"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </body>
